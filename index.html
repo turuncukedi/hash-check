@@ -599,6 +599,243 @@
             display: none !important;
         }
 
+        /* Tekrarlayan Dosya Grupları */
+        .dup-list {
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .dup-group {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dup-group-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--bg-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .dup-group-header:hover {
+            background: var(--bg-hover);
+        }
+
+        .dup-group-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .dup-group-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .dup-chevron {
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .dup-group.collapsed .dup-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .dup-group.collapsed .dup-files {
+            display: none;
+        }
+
+        .dup-files {
+            list-style: none;
+        }
+
+        .dup-files li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 20px 9px 44px;
+            border-top: 1px solid var(--border);
+            font-size: 0.86rem;
+        }
+
+        .dup-files li:hover {
+            background: var(--bg-hover);
+        }
+
+        .dup-orig-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #b91c1c;
+        }
+
+        .btn-danger:disabled, .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        .dup-action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--primary-soft);
+        }
+
+        .dup-action-bar .sel-summary {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .dup-action-bar .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dup-readonly-note {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            color: var(--warning-text);
+            background: var(--warning-bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dup-files li label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dup-files input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: #dc2626;
+            cursor: pointer;
+        }
+
+        .dup-files li.selected-for-action {
+            background: var(--danger-bg);
+        }
+
+        .dup-files li.selected-for-action .file-path {
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+
+        .group-warning {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--danger-text);
+        }
+
+        /* Onay Penceresi (Modal) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 520px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .modal-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-body {
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .modal-body p { margin-bottom: 8px; }
+
+        .modal-warn {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .modal-check {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .option-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .option-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
         @media (max-width: 640px) {
             body { padding: 12px; }
             .search-input { width: 100%; }
@@ -647,6 +884,13 @@
                     <polyline points="14 2 14 8 20 8"></polyline>
                 </svg>
                 Tekil Dosya Karşılaştır
+            </button>
+            <button class="tab-btn" id="tabDup" onclick="switchMode('dup')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Tekrarlayan Dosya Bul
             </button>
         </div>
 
@@ -763,6 +1007,41 @@
         </div>
     </div>
 
+    <!-- MOD 3: TEK KLASÖRDE TEKRARLAYAN DOSYA BULMA -->
+    <div id="dupSection" class="hidden">
+        <div class="picker-grid" style="grid-template-columns: 1fr;">
+            <div class="drop-card" id="cardDupFolder" onclick="pickDupFolder()">
+                <input type="file" id="inputDupFolder" webkitdirectory directory multiple>
+                <div class="drop-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </div>
+                <h3>Taranacak Klasör</h3>
+                <p>Klasörü seçin; alt klasörler dahil tüm dosyalar içerik bazında (hash) karşılaştırılır. Dosya adı farklı olsa bile aynı içerikli dosyalar bulunur.</p>
+                <p id="dupModeHint" style="margin-top: 6px; font-size: 0.8rem;"></p>
+                <div class="selection-info" id="infoDupFolder"></div>
+            </div>
+        </div>
+
+        <div class="option-row">
+            <label><input type="checkbox" id="optSkipEmpty" checked> Boş (0 bayt) dosyaları yok say</label>
+            <label><input type="checkbox" id="optSkipSystem" checked> Sistem dosyalarını yok say (.DS_Store, Thumbs.db, desktop.ini)</label>
+        </div>
+
+        <div class="action-row">
+            <button class="btn btn-primary" id="btnFindDups" onclick="startDuplicateScan()" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Tekrarlayanları Bul
+            </button>
+            <button class="btn btn-secondary" onclick="resetDupMode()">Temizle</button>
+        </div>
+    </div>
+
     <!-- İlerleme Çubuğu (Büyük Dosyalar İçin Parçalı Okuma Göstergesi) -->
     <div class="progress-panel" id="progressPanel">
         <div class="progress-header">
@@ -843,6 +1122,74 @@
                     <tbody id="resultsTableBody"></tbody>
                 </table>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- TEKRARLAYAN DOSYA SONUÇLARI -->
+<div class="container">
+    <div id="dupResultsArea" class="hidden">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Taranan Dosya</div>
+                <div class="stat-value" id="dupStatScanned">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Tekrar Grubu</div>
+                <div class="stat-value c-purple" id="dupStatGroups">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Fazla Kopya Sayısı</div>
+                <div class="stat-value c-danger" id="dupStatExtra">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Boşa Harcanan Alan</div>
+                <div class="stat-value c-warning" id="dupStatWasted">0 B</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Benzersiz Dosya</div>
+                <div class="stat-value c-success" id="dupStatUnique">0</div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <div class="toolbar">
+                <div class="filter-pills">
+                    <button class="pill active" id="dupSortSize" onclick="setDupSort('wasted')">En Çok Yer Kaplayan</button>
+                    <button class="pill" id="dupSortCount" onclick="setDupSort('count')">En Çok Kopyası Olan</button>
+                    <button class="pill" id="dupSortName" onclick="setDupSort('name')">Ada Göre</button>
+                    <button class="pill" onclick="toggleAllDupGroups()">Tümünü Aç / Kapat</button>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <input type="text" class="search-input" id="dupSearchInput" placeholder="Dosya adı, klasör veya hash ara..." oninput="renderDupGroups()">
+                    <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="exportDupCSV()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        CSV Raporu İndir
+                    </button>
+                </div>
+            </div>
+            <div id="dupActionArea"></div>
+            <div class="dup-list" id="dupList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Onay Penceresi -->
+<div class="modal-overlay hidden" id="confirmModal">
+    <div class="modal-box">
+        <h3 id="modalTitle"></h3>
+        <div class="modal-body" id="modalBody"></div>
+        <label class="modal-check hidden" id="modalCheckWrap">
+            <input type="checkbox" id="modalCheck">
+            <span id="modalCheckText"></span>
+        </label>
+        <div class="modal-actions" style="margin-top: 18px;">
+            <button class="btn btn-secondary" id="modalCancel">Vazgeç</button>
+            <button class="btn btn-primary" id="modalOk">Onayla</button>
         </div>
     </div>
 </div>
@@ -1092,15 +1439,17 @@ async function computeFileHash(file, algorithm, onByteProgress) {
  * ============================================================================
  */
 function switchMode(mode) {
-    const isFolder = mode === 'folder';
-    document.getElementById('tabFolder').classList.toggle('active', isFolder);
-    document.getElementById('tabSingle').classList.toggle('active', !isFolder);
-    document.getElementById('folderSection').classList.toggle('hidden', !isFolder);
-    document.getElementById('singleSection').classList.toggle('hidden', isFolder);
+    document.getElementById('tabFolder').classList.toggle('active', mode === 'folder');
+    document.getElementById('tabSingle').classList.toggle('active', mode === 'single');
+    document.getElementById('tabDup').classList.toggle('active', mode === 'dup');
+    document.getElementById('folderSection').classList.toggle('hidden', mode !== 'folder');
+    document.getElementById('singleSection').classList.toggle('hidden', mode !== 'single');
+    document.getElementById('dupSection').classList.toggle('hidden', mode !== 'dup');
 
     // Sonuç alanlarını gizle
     document.getElementById('folderResultsArea').classList.add('hidden');
     document.getElementById('singleResultBox').style.display = 'none';
+    document.getElementById('dupResultsArea').classList.add('hidden');
 }
 
 // Göreceli yolu çıkar (En üstteki kök klasör adını atarak eşleştirme sağlar)
@@ -1506,6 +1855,637 @@ function exportCSV() {
     const a = document.createElement('a');
     a.href = url;
     a.download = `hash_karsilastirma_raporu_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('CSV raporu indirildi.');
+}
+
+/**
+ * ============================================================================
+ * 4b. BÖLÜM: TEK KLASÖRDE TEKRARLAYAN (DUPLICATE) DOSYA BULMA, TAŞIMA, SİLME
+ * - Hız için önce dosyalar boyuta göre gruplanır; yalnızca aynı boyutta
+ *   başka dosyası olanların hash'i hesaplanır.
+ * - Chromium tarayıcılarda (Chrome/Edge) klasör File System Access API ile
+ *   yazma izniyle açılır; böylece kopyalar taşınabilir veya silinebilir.
+ * - Kalıcı silme Geri Dönüşüm Kutusu'na GİTMEZ. Varsayılan güvenli işlem,
+ *   kopyaları klasör içindeki "_silinecek" alt klasörüne taşımaktır.
+ * ============================================================================
+ */
+const TRASH_DIR = '_silinecek';
+const SYSTEM_FILES = new Set(['.ds_store', 'thumbs.db', 'desktop.ini', 'ehthumbs.db']);
+const FS_API_AVAILABLE = typeof window.showDirectoryPicker === 'function' && window.isSecureContext;
+
+// Her kayıt: { id, file, relPath, name, fileHandle, parent }
+let dupEntries = [];
+let dupRootHandle = null;     // Yazma izinli kök klasör (yoksa salt okunur mod)
+let dupRootName = '';
+let dupGroups = [];           // { hash, size, items:[entry+hash], wasted }
+let dupScannedCount = 0;
+let dupSelected = new Set();  // İşlem için seçilen kayıt id'leri
+let dupSortMode = 'wasted';
+let dupAllCollapsed = false;
+let dupBusy = false;
+let dupIdCounter = 0;
+
+(function initDupHint() {
+    const hint = document.getElementById('dupModeHint');
+    if (FS_API_AVAILABLE) {
+        hint.innerHTML = '✅ Tarayıcınız destekliyor: Klasör <strong>düzenleme izniyle</strong> açılır; bulunan kopyaları taşıyabilir veya silebilirsiniz.';
+        hint.style.color = 'var(--success-text)';
+    } else {
+        hint.innerHTML = 'ℹ️ Bu tarayıcıda yalnızca tarama yapılabilir. Kopyaları taşımak/silmek için sayfayı <strong>Chrome veya Edge</strong> ile açın.';
+        hint.style.color = 'var(--warning-text)';
+    }
+})();
+
+function makeEntry(file, relPath, fileHandle, parent) {
+    return { id: ++dupIdCounter, file, relPath, name: file.name, fileHandle, parent };
+}
+
+// Klasör seçimi: Destekleniyorsa yazma izinli, değilse klasik input
+async function pickDupFolder() {
+    if (dupBusy) return;
+    if (!FS_API_AVAILABLE) {
+        document.getElementById('inputDupFolder').click();
+        return;
+    }
+    let root;
+    try {
+        root = await window.showDirectoryPicker({ mode: 'readwrite', id: 'dup-finder' });
+    } catch (err) {
+        if (err.name !== 'AbortError') showToast('Klasör açılamadı: ' + err.message);
+        return;
+    }
+
+    const info = document.getElementById('infoDupFolder');
+    info.style.display = 'block';
+    info.innerText = '📂 Klasör okunuyor...';
+    dupBusy = true;
+    try {
+        const entries = [];
+        await walkDirectory(root, '', entries, (n) => { info.innerText = `📂 Klasör okunuyor... ${n} dosya`; });
+        dupRootHandle = root;
+        dupRootName = root.name;
+        dupEntries = entries;
+        updateDupCardUI();
+    } catch (err) {
+        showToast('Klasör okunurken hata: ' + err.message);
+        info.style.display = 'none';
+    } finally {
+        dupBusy = false;
+    }
+}
+
+async function walkDirectory(dirHandle, prefix, out, onCount) {
+    for await (const [name, handle] of dirHandle.entries()) {
+        if (handle.kind === 'directory') {
+            if (prefix === '' && name === TRASH_DIR) continue; // Daha önce taşınanları tarama
+            await walkDirectory(handle, prefix + name + '/', out, onCount);
+        } else {
+            try {
+                const file = await handle.getFile();
+                out.push(makeEntry(file, prefix + name, handle, dirHandle));
+                if (onCount && out.length % 50 === 0) onCount(out.length);
+            } catch (e) {
+                // Okunamayan (kilitli vb.) dosyaları atla
+            }
+        }
+    }
+}
+
+// Klasik input ile seçim (salt okunur mod)
+document.getElementById('inputDupFolder').addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    dupRootHandle = null;
+    dupRootName = files.length && files[0].webkitRelativePath ? files[0].webkitRelativePath.split('/')[0] : 'Seçilen Klasör';
+    dupEntries = files
+        .map(f => makeEntry(f, getRelativePath(f), null, null))
+        .filter(en => !en.relPath.startsWith(TRASH_DIR + '/'));
+    updateDupCardUI();
+});
+
+function updateDupCardUI() {
+    const card = document.getElementById('cardDupFolder');
+    const info = document.getElementById('infoDupFolder');
+    if (dupEntries.length > 0) {
+        const totalBytes = dupEntries.reduce((acc, en) => acc + en.file.size, 0);
+        const modeText = dupRootHandle ? ' · ✏️ Düzenleme izinli' : ' · 👁️ Salt okunur';
+        info.innerText = `📁 "${dupRootName}" — ${dupEntries.length} dosya (${formatBytes(totalBytes)})${modeText}`;
+        info.style.display = 'block';
+        card.classList.add('selected');
+    } else {
+        info.innerText = dupRootName ? `📁 "${dupRootName}" — dosya bulunamadı` : '';
+        info.style.display = dupRootName ? 'block' : 'none';
+        card.classList.remove('selected');
+    }
+    document.getElementById('btnFindDups').disabled = dupEntries.length === 0;
+    document.getElementById('dupResultsArea').classList.add('hidden');
+}
+
+function resetDupMode() {
+    if (dupBusy) return;
+    dupEntries = [];
+    dupGroups = [];
+    dupSelected.clear();
+    dupRootHandle = null;
+    dupRootName = '';
+    document.getElementById('inputDupFolder').value = '';
+    document.getElementById('infoDupFolder').style.display = 'none';
+    document.getElementById('cardDupFolder').classList.remove('selected');
+    document.getElementById('btnFindDups').disabled = true;
+    document.getElementById('dupResultsArea').classList.add('hidden');
+}
+
+// İlerleme paneli yardımcıları
+function progressStart(title) {
+    document.getElementById('progressTitle').innerText = title;
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('progressPercent').innerText = '0%';
+    document.getElementById('progressPanel').style.display = 'block';
+}
+function progressSet(pct, detail) {
+    pct = Math.min(100, Math.max(0, Math.round(pct)));
+    document.getElementById('progressFill').style.width = `${pct}%`;
+    document.getElementById('progressPercent').innerText = `${pct}%`;
+    if (detail !== undefined) document.getElementById('progressDetail').innerText = detail;
+}
+function progressEnd() {
+    document.getElementById('progressPanel').style.display = 'none';
+    document.getElementById('progressTitle').innerText = 'Dosyalar taranıyor...';
+}
+
+async function startDuplicateScan() {
+    if (dupBusy) return;
+    const algorithm = document.getElementById('algoSelect').value;
+    const skipEmpty = document.getElementById('optSkipEmpty').checked;
+    const skipSystem = document.getElementById('optSkipSystem').checked;
+    const btn = document.getElementById('btnFindDups');
+
+    dupBusy = true;
+    btn.disabled = true;
+    document.getElementById('dupResultsArea').classList.add('hidden');
+    progressStart('Tekrarlayan dosyalar aranıyor...');
+
+    try {
+        // 1) Filtrele
+        const entries = dupEntries.filter(en => {
+            if (skipEmpty && en.file.size === 0) return false;
+            if (skipSystem && SYSTEM_FILES.has(en.name.toLowerCase())) return false;
+            return true;
+        });
+
+        // 2) Boyuta göre grupla
+        const bySize = new Map();
+        for (const en of entries) {
+            if (!bySize.has(en.file.size)) bySize.set(en.file.size, []);
+            bySize.get(en.file.size).push(en);
+        }
+        const candidates = [];
+        for (const arr of bySize.values()) if (arr.length > 1) candidates.push(...arr);
+
+        // 3) Yalnızca adayların hash'ini hesapla
+        const totalBytes = candidates.reduce((s, en) => s + en.file.size, 0) || 1;
+        let processed = 0, doneCount = 0;
+        progressSet(0, `${entries.length - candidates.length} dosya benzersiz boyutlu olduğu için atlandı`);
+
+        const byHash = new Map();
+        for (const en of candidates) {
+            const hash = await computeFileHash(en.file, algorithm, (b) => {
+                processed += b;
+                progressSet((processed / totalBytes) * 100, `(${doneCount}/${candidates.length}) ${algorithm}: ${en.relPath}`);
+            });
+            doneCount++;
+            const key = en.file.size + ':' + hash;
+            if (!byHash.has(key)) byHash.set(key, []);
+            byHash.get(key).push({ ...en, hash });
+        }
+
+        // 4) Grupları oluştur (en az 2 dosya). En sığ / en kısa yol "orijinal" kabul edilir.
+        dupGroups = [];
+        for (const items of byHash.values()) {
+            if (items.length < 2) continue;
+            items.sort((a, b) => {
+                const da = a.relPath.split('/').length, db = b.relPath.split('/').length;
+                return da - db || a.relPath.length - b.relPath.length || a.relPath.localeCompare(b.relPath, 'tr');
+            });
+            const size = items[0].file.size;
+            dupGroups.push({ hash: items[0].hash, size, items, wasted: size * (items.length - 1), algorithm });
+        }
+
+        dupScannedCount = entries.length;
+        autoSelectCopies();
+        updateDupStats();
+        dupAllCollapsed = false;
+        document.getElementById('dupList').innerHTML = '';
+        setDupSort(dupSortMode);
+        document.getElementById('dupResultsArea').classList.remove('hidden');
+
+        const extra = dupGroups.reduce((s, g) => s + g.items.length - 1, 0);
+        showToast(dupGroups.length > 0
+            ? `${dupGroups.length} tekrar grubu bulundu (${extra} fazla kopya).`
+            : 'Tekrarlayan dosya bulunamadı.');
+    } catch (err) {
+        showToast('Hata: ' + err.message);
+    } finally {
+        progressEnd();
+        btn.disabled = false;
+        dupBusy = false;
+    }
+}
+
+function updateDupStats() {
+    const extra = dupGroups.reduce((s, g) => s + g.items.length - 1, 0);
+    const wasted = dupGroups.reduce((s, g) => s + g.wasted, 0);
+    const inGroups = dupGroups.reduce((s, g) => s + g.items.length, 0);
+    document.getElementById('dupStatScanned').innerText = dupScannedCount;
+    document.getElementById('dupStatGroups').innerText = dupGroups.length;
+    document.getElementById('dupStatExtra').innerText = extra;
+    document.getElementById('dupStatWasted').innerText = formatBytes(wasted);
+    document.getElementById('dupStatUnique').innerText = dupScannedCount - inGroups;
+}
+
+/* ---------------------------- Seçim yönetimi ---------------------------- */
+function autoSelectCopies() {
+    dupSelected.clear();
+    for (const g of dupGroups) g.items.forEach((it, i) => { if (i > 0) dupSelected.add(it.id); });
+}
+
+function clearDupSelection() {
+    dupSelected.clear();
+    renderDupGroups();
+}
+
+function selectCopiesAndRender() {
+    autoSelectCopies();
+    renderDupGroups();
+}
+
+function toggleDupSel(cb) {
+    const id = Number(cb.dataset.id);
+    if (cb.checked) dupSelected.add(id); else dupSelected.delete(id);
+    renderDupGroups(); // Grup uyarıları ve özet güncellensin
+}
+
+function getSelectionInfo() {
+    let count = 0, bytes = 0;
+    const fullySelectedGroups = [];
+    for (const g of dupGroups) {
+        const sel = g.items.filter(it => dupSelected.has(it.id));
+        count += sel.length;
+        bytes += sel.length * g.size;
+        if (sel.length > 0 && sel.length === g.items.length) fullySelectedGroups.push(g);
+    }
+    return { count, bytes, fullySelectedGroups };
+}
+
+/* ------------------------------ Görüntüleme ----------------------------- */
+function setDupSort(mode) {
+    dupSortMode = mode;
+    document.getElementById('dupSortSize').classList.toggle('active', mode === 'wasted');
+    document.getElementById('dupSortCount').classList.toggle('active', mode === 'count');
+    document.getElementById('dupSortName').classList.toggle('active', mode === 'name');
+    renderDupGroups();
+}
+
+function toggleAllDupGroups() {
+    dupAllCollapsed = !dupAllCollapsed;
+    document.querySelectorAll('.dup-group').forEach(g => g.classList.toggle('collapsed', dupAllCollapsed));
+}
+
+function renderDupActionBar() {
+    const area = document.getElementById('dupActionArea');
+    if (dupGroups.length === 0) { area.innerHTML = ''; return; }
+
+    if (!dupRootHandle) {
+        area.innerHTML = `<div class="dup-readonly-note">👁️ Salt okunur mod: Kopyaları taşımak veya silmek için ${
+            FS_API_AVAILABLE ? 'klasörü yukarıdan yeniden seçin (düzenleme izni verin).' : 'sayfayı Chrome veya Edge ile açıp klasörü yeniden seçin.'}</div>`;
+        return;
+    }
+
+    const { count, bytes, fullySelectedGroups } = getSelectionInfo();
+    const blocked = fullySelectedGroups.length > 0;
+    area.innerHTML = `
+        <div class="dup-action-bar">
+            <div>
+                <div class="sel-summary">Seçili: ${count} dosya · ${formatBytes(bytes)} yer açılacak</div>
+                ${blocked ? `<div class="group-warning">⚠️ ${fullySelectedGroups.length} grupta tüm dosyalar seçili. Her grupta en az bir dosya kalmalı.</div>` : ''}
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-secondary btn-sm" onclick="selectCopiesAndRender()">Kopyaları Otomatik Seç</button>
+                <button class="btn btn-secondary btn-sm" onclick="clearDupSelection()">Seçimi Kaldır</button>
+                <button class="btn btn-primary btn-sm" onclick="runDupAction('move')" ${count === 0 || blocked ? 'disabled' : ''}>📦 "${TRASH_DIR}" Klasörüne Taşı</button>
+                <button class="btn btn-danger btn-sm" onclick="runDupAction('delete')" ${count === 0 || blocked ? 'disabled' : ''}>🗑️ Kalıcı Olarak Sil</button>
+            </div>
+        </div>`;
+}
+
+function renderDupGroups() {
+    renderDupActionBar();
+    const list = document.getElementById('dupList');
+    const query = document.getElementById('dupSearchInput').value.toLowerCase().trim();
+    const canModify = !!dupRootHandle;
+
+    let groups = dupGroups.slice();
+    if (dupSortMode === 'wasted') groups.sort((a, b) => b.wasted - a.wasted);
+    else if (dupSortMode === 'count') groups.sort((a, b) => b.items.length - a.items.length || b.wasted - a.wasted);
+    else groups.sort((a, b) => a.items[0].name.localeCompare(b.items[0].name, 'tr'));
+
+    if (query) {
+        groups = groups.filter(g => g.hash.includes(query) || g.items.some(it => it.relPath.toLowerCase().includes(query)));
+    }
+
+    if (groups.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding: 32px; color: var(--text-muted);">${
+            dupGroups.length === 0 ? '🎉 Bu klasörde içeriği aynı olan dosya yok.' : 'Aramaya uygun grup bulunamadı.'}</div>`;
+        return;
+    }
+
+    // Açık/kapalı durumunu koru
+    const collapsedKeys = new Set();
+    list.querySelectorAll('.dup-group.collapsed').forEach(el => collapsedKeys.add(el.dataset.key));
+
+    list.innerHTML = groups.map(g => {
+        const key = g.size + ':' + g.hash;
+        const allSel = g.items.every(it => dupSelected.has(it.id));
+        const isCollapsed = collapsedKeys.has(key);
+        return `
+        <div class="dup-group${isCollapsed ? ' collapsed' : ''}" data-key="${key}">
+            <div class="dup-group-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                <div class="dup-group-title">
+                    <span class="dup-chevron">▾</span>
+                    <span class="badge badge-moved">${g.items.length} kopya</span>
+                    <span>${escapeHtml(g.items[0].name)}</span>
+                    ${allSel ? '<span class="group-warning">⚠️ Tümü seçili — en az birini bırakın</span>' : ''}
+                </div>
+                <div class="dup-group-meta">
+                    ${formatBytes(g.size)} / dosya · Boşa giden: <span class="c-warning">${formatBytes(g.wasted)}</span> ·
+                    <span class="hash-cell" style="max-width:140px; vertical-align:middle;" title="Kopyalamak için tıklayın: ${g.hash}"
+                          onclick="event.stopPropagation(); copyText('${g.hash}')">${g.hash}</span>
+                </div>
+            </div>
+            <ul class="dup-files">
+                ${g.items.map((it, i) => {
+                    const sel = dupSelected.has(it.id);
+                    const tag = i === 0
+                        ? '<span class="dup-orig-tag badge-same">İlk / Orijinal</span>'
+                        : '<span class="dup-orig-tag badge-diff">Kopya</span>';
+                    return `
+                    <li class="${sel ? 'selected-for-action' : ''}">
+                        ${canModify
+                            ? `<label><input type="checkbox" data-id="${it.id}" ${sel ? 'checked' : ''} onchange="toggleDupSel(this)">
+                                   <span class="file-path">${escapeHtml(it.relPath)}</span></label>`
+                            : `<span class="file-path">${escapeHtml(it.relPath)}</span>`}
+                        ${tag}
+                    </li>`;
+                }).join('')}
+            </ul>
+        </div>`;
+    }).join('');
+}
+
+/* ------------------------------ Onay penceresi ----------------------------- */
+function showConfirmModal({ title, bodyHtml, checkText, okText, danger }) {
+    return new Promise(resolve => {
+        const modal = document.getElementById('confirmModal');
+        const ok = document.getElementById('modalOk');
+        const cancel = document.getElementById('modalCancel');
+        const checkWrap = document.getElementById('modalCheckWrap');
+        const check = document.getElementById('modalCheck');
+
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        ok.innerText = okText;
+        ok.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+        check.checked = false;
+        if (checkText) {
+            checkWrap.classList.remove('hidden');
+            document.getElementById('modalCheckText').innerText = checkText;
+            ok.disabled = true;
+            check.onchange = () => { ok.disabled = !check.checked; };
+        } else {
+            checkWrap.classList.add('hidden');
+            ok.disabled = false;
+            check.onchange = null;
+        }
+        modal.classList.remove('hidden');
+
+        const close = (result) => {
+            modal.classList.add('hidden');
+            ok.onclick = cancel.onclick = null;
+            resolve(result);
+        };
+        ok.onclick = () => close(true);
+        cancel.onclick = () => close(false);
+    });
+}
+
+/* --------------------------- Taşıma / silme işlemi -------------------------- */
+async function fileExistsIn(dirHandle, name) {
+    try { await dirHandle.getFileHandle(name); return true; }
+    catch (e) { return false; }
+}
+
+async function uniqueNameIn(dirHandle, name) {
+    if (!(await fileExistsIn(dirHandle, name))) return name;
+    const dot = name.lastIndexOf('.');
+    const base = dot > 0 ? name.slice(0, dot) : name;
+    const ext = dot > 0 ? name.slice(dot) : '';
+    for (let n = 2; n < 10000; n++) {
+        const candidate = `${base} (${n})${ext}`;
+        if (!(await fileExistsIn(dirHandle, candidate))) return candidate;
+    }
+    throw new Error('Uygun dosya adı bulunamadı');
+}
+
+async function moveToTrash(item) {
+    // Hedef: _silinecek/<orijinal alt klasör yapısı>/<dosya adı>
+    let target = await dupRootHandle.getDirectoryHandle(TRASH_DIR, { create: true });
+    const parts = item.relPath.split('/');
+    parts.pop();
+    for (const p of parts) target = await target.getDirectoryHandle(p, { create: true });
+    const newName = await uniqueNameIn(target, item.name);
+
+    // Önce tarayıcının yerel taşıma özelliğini dene
+    if (typeof item.fileHandle.move === 'function') {
+        try {
+            await item.fileHandle.move(target, newName);
+            return `${TRASH_DIR}/${parts.length ? parts.join('/') + '/' : ''}${newName}`;
+        } catch (e) {
+            // Desteklenmiyorsa kopyala + doğrula + sil yöntemine geç
+        }
+    }
+    const file = await item.fileHandle.getFile();
+    const newHandle = await target.getFileHandle(newName, { create: true });
+    try {
+        const writable = await newHandle.createWritable();
+        await writable.write(file);
+        await writable.close();
+        const written = await newHandle.getFile();
+        if (written.size !== file.size) throw new Error('Kopyalanan dosyanın boyutu uyuşmadı');
+    } catch (err) {
+        // Yarım kalan kopyayı temizle; orijinale dokunma
+        try { await target.removeEntry(newName); } catch (e) {}
+        throw new Error((err.message || 'Kopyalama hatası') + ' — orijinal dosya yerinde bırakıldı');
+    }
+    await item.parent.removeEntry(item.name);
+    return `${TRASH_DIR}/${parts.length ? parts.join('/') + '/' : ''}${newName}`;
+}
+
+async function runDupAction(mode) {
+    if (dupBusy || !dupRootHandle) return;
+    const { count, bytes, fullySelectedGroups } = getSelectionInfo();
+    if (count === 0) { showToast('Önce işlem yapılacak dosyaları seçin.'); return; }
+    if (fullySelectedGroups.length > 0) { showToast('Her grupta en az bir dosya seçilmeden kalmalı.'); return; }
+
+    const isDelete = mode === 'delete';
+    const confirmed = await showConfirmModal(isDelete ? {
+        title: '🗑️ Kalıcı Silme Onayı',
+        bodyHtml: `<p><strong>${count}</strong> dosya silinecek, <strong>${formatBytes(bytes)}</strong> yer açılacak.</p>
+                   <div class="modal-warn">Bu dosyalar Geri Dönüşüm Kutusu'na GİTMEZ, kalıcı olarak silinir ve geri alınamaz.</div>
+                   <p>Her dosya silinmeden hemen önce hash'i yeniden kontrol edilir; tarama sonrası değişen dosyalar ve orijinali değişen gruplar atlanır. İşlem sonunda bir kayıt (CSV) indirilir.</p>`,
+        checkText: 'Dosyaların kalıcı olarak silineceğini ve geri alınamayacağını anladım.',
+        okText: 'Kalıcı Olarak Sil',
+        danger: true
+    } : {
+        title: `📦 "${TRASH_DIR}" Klasörüne Taşıma`,
+        bodyHtml: `<p><strong>${count}</strong> dosya, seçtiğiniz klasörün içindeki <strong>"${TRASH_DIR}"</strong> alt klasörüne, orijinal klasör yapısı korunarak taşınacak.</p>
+                   <p>Kontrol ettikten sonra bu klasörü kendiniz silebilirsiniz (Geri Dönüşüm Kutusu'na gider). Taşınan dosyalar sonraki taramalarda yok sayılır.</p>
+                   <p>Her dosya taşınmadan önce hash'i yeniden kontrol edilir. İşlem sonunda bir kayıt (CSV) indirilir.</p>`,
+        checkText: null,
+        okText: 'Taşı',
+        danger: false
+    });
+    if (!confirmed) return;
+
+    dupBusy = true;
+    progressStart(isDelete ? 'Kopyalar siliniyor...' : `Kopyalar "${TRASH_DIR}" klasörüne taşınıyor...`);
+
+    const log = [];
+    const doneIds = new Set();
+    const groupsToProcess = dupGroups.filter(g => g.items.some(it => dupSelected.has(it.id)));
+    const totalOps = groupsToProcess.reduce((s, g) => s + g.items.filter(it => dupSelected.has(it.id)).length + 1, 0) || 1;
+    let ops = 0;
+    const step = (detail) => { ops++; progressSet((ops / totalOps) * 100, detail); };
+
+    try {
+        for (const g of groupsToProcess) {
+            const selected = g.items.filter(it => dupSelected.has(it.id));
+            const keeper = g.items.find(it => !dupSelected.has(it.id));
+
+            // 1) Korunan dosya hâlâ yerinde ve aynı mı?
+            let keeperOk = false;
+            try {
+                const kf = await keeper.fileHandle.getFile();
+                if (kf.size === g.size) {
+                    keeperOk = (await computeFileHash(kf, g.algorithm)) === g.hash;
+                }
+            } catch (e) { keeperOk = false; }
+            step(`Korunan dosya doğrulanıyor: ${keeper.relPath}`);
+
+            if (!keeperOk) {
+                selected.forEach(it => {
+                    log.push({ action: isDelete ? 'Silme' : 'Tasima', path: it.relPath, target: '', size: g.size, hash: g.hash,
+                               status: 'Atlandi', message: `Korunan dosya (${keeper.relPath}) degismis veya bulunamadi` });
+                    step(`Atlandı: ${it.relPath}`);
+                });
+                continue;
+            }
+
+            // 2) Seçili dosyaları tek tek doğrula ve işle
+            for (const it of selected) {
+                const entry = { action: isDelete ? 'Silme' : 'Tasima', path: it.relPath, target: '', size: g.size, hash: g.hash, status: '', message: '' };
+                try {
+                    const f = await it.fileHandle.getFile();
+                    const same = f.size === g.size && (await computeFileHash(f, g.algorithm)) === g.hash;
+                    if (!same) {
+                        entry.status = 'Atlandi';
+                        entry.message = 'Dosya tarama sonrasi degismis';
+                    } else if (isDelete) {
+                        await it.parent.removeEntry(it.name);
+                        entry.status = 'Basarili';
+                        doneIds.add(it.id);
+                    } else {
+                        entry.target = await moveToTrash(it);
+                        entry.status = 'Basarili';
+                        doneIds.add(it.id);
+                    }
+                } catch (err) {
+                    entry.status = 'Hata';
+                    entry.message = err.message || String(err);
+                }
+                log.push(entry);
+                step(`${isDelete ? 'Siliniyor' : 'Taşınıyor'}: ${it.relPath}`);
+            }
+        }
+    } finally {
+        // 3) Başarılı olanları listelerden çıkar
+        dupEntries = dupEntries.filter(en => !doneIds.has(en.id));
+        for (const g of dupGroups) {
+            g.items = g.items.filter(it => !doneIds.has(it.id));
+            g.wasted = g.size * Math.max(0, g.items.length - 1);
+        }
+        dupGroups = dupGroups.filter(g => g.items.length > 1);
+        doneIds.forEach(id => dupSelected.delete(id));
+        dupScannedCount -= doneIds.size;
+
+        progressEnd();
+        dupBusy = false;
+        updateDupStats();
+        renderDupGroups();
+        updateDupCardUIInfoOnly();
+
+        if (log.length) downloadActionLog(log, isDelete);
+        const ok = log.filter(l => l.status === 'Basarili').length;
+        const skipped = log.filter(l => l.status === 'Atlandi').length;
+        const failed = log.filter(l => l.status === 'Hata').length;
+        showToast(`${isDelete ? 'Silinen' : 'Taşınan'}: ${ok}` + (skipped ? ` · Atlanan: ${skipped}` : '') + (failed ? ` · Hata: ${failed}` : ''));
+    }
+}
+
+function updateDupCardUIInfoOnly() {
+    const info = document.getElementById('infoDupFolder');
+    if (!dupRootName) return;
+    const totalBytes = dupEntries.reduce((acc, en) => acc + en.file.size, 0);
+    info.innerText = `📁 "${dupRootName}" — ${dupEntries.length} dosya (${formatBytes(totalBytes)})${dupRootHandle ? ' · ✏️ Düzenleme izinli' : ' · 👁️ Salt okunur'}`;
+}
+
+function csvCell(v) {
+    return `"${String(v ?? '').replace(/"/g, '""')}"`;
+}
+
+function downloadActionLog(log, isDelete) {
+    const headers = ['Islem', 'Durum', 'Dosya Yolu', 'Yeni Konum', 'Boyut (Bayt)', 'Hash', 'Aciklama'];
+    const rows = log.map(l => [l.action, l.status, csvCell(l.path), csvCell(l.target), l.size, l.hash, csvCell(l.message)]);
+    const csv = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
+    a.href = url;
+    a.download = `${isDelete ? 'silme' : 'tasima'}_kaydi_${stamp}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function exportDupCSV() {
+    if (dupGroups.length === 0) { showToast('Dışa aktarılacak tekrar grubu yok.'); return; }
+    const headers = ['Grup No', 'Durum', 'Dosya Yolu', 'Boyut (Bayt)', 'Hash', 'Gruptaki Kopya Sayisi'];
+    const rows = [];
+    dupGroups.slice().sort((a, b) => b.wasted - a.wasted).forEach((g, gi) => {
+        g.items.forEach((it, i) => {
+            rows.push([gi + 1, i === 0 ? 'Orijinal' : 'Kopya', csvCell(it.relPath), g.size, g.hash, g.items.length]);
+        });
+    });
+    const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tekrarlayan_dosyalar_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
